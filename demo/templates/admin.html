@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin</title>
+    <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+</head>
+<body>
+    <div id="Main">
+        <div id="Window">
+            <a id="ExitHome" href="{% url 'profile' %}"> Профиль</a>
+            <h1 id="WelcomeAdmin">Добро пожаловать в панель администратора</h1>
+            <h1 id="NoteF">Cоздание задач:</h1>
+            <a id="Task" href="{% url 'tasks' %}"> <u>Задачи</u></a>
+            <h1 id="NoteS">Просмотр статистики:</h1>
+            <a id="NoteS" href="{% url 'statistics' %}"> <u>Статистика</u></a>
+
+            <h1 id="NoteS">Просмотр персонала:</h1>
+            <a id="Workers" href="{% url 'workers' %}"> <u>Работники</u> </a>
+
+        </div>
+    </div>
+    <script src="{% static 'js/AdminScript.js' %}" defer></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Задачи</title>
+    <link rel="stylesheet" href="{% static 'css/tasks.css' %}">
+</head>
+<body>
+    <div id="Main">
+        <div id="LeftWindow">
+            <h2 id="desc">Создание задачи</h2>
+
+            <form method="post" action="{% url 'demoapp:task_list' %}" class="task-form">
+                {% csrf_token %}
+
+                <div class="form-row">
+                    <label for="{{ form.title.id_for_label }}">Название</label>
+                    {{ form.title }}
+                    {% if form.title.errors %}<div class="error">{{ form.title.errors }}</div>{% endif %}
+                </div>
+
+                <div class="form-row">
+                    <label for="{{ form.description.id_for_label }}">Описание</label>
+                    {{ form.description }}
+                    {% if form.description.errors %}<div class="error">{{ form.description.errors }}</div>{% endif %}
+                </div>
+
+                <div class="form-row">
+                    <label for="{{ form.assignee.id_for_label }}">Исполнитель</label>
+                    {{ form.assignee }}
+                    {% if form.assignee.errors %}<div class="error">{{ form.assignee.errors }}</div>{% endif %}
+                </div>
+
+                <div class="form-row">
+                    <label for="{{ form.priority.id_for_label }}">Приоритет</label>
+                    {{ form.priority }}
+                    {% if form.priority.errors %}<div class="error">{{ form.priority.errors }}</div>{% endif %}
+                </div>
+
+                <div class="form-row">
+                    <label>Дедлайн</label>
+
+                    <div style="display: none;">
+                        {{ form.deadline }}
+                    </div>
+
+                    <input type="date" id="deadline" required>
+
+                    <script>
+                      const today = new Date().toLocaleDateString("en-CA");
+                      document.getElementById("deadline").min = today;
+                    </script>
+
+                    {% if form.deadline.errors %}<div class="error">{{ form.deadline.errors }}</div>{% endif %}
+                </div>
+
+                <button type="submit" id="addTaskBtn">Добавить задачу</button>
+            </form>
+        </div>
+
+        <div id="RightWindow">
+            <a id="Exit" href="{% url 'adm' %}">Назад</a>
+            <h2 id="List">Созданные задачи</h2>
+            <div id="Scroll">
+                {% for task in tasks %}
+                    <div class="task">
+                        <h3>Задача: {{ task.title }}</h3>
+                        {% if task.description %}<p> <strong> Описание: </strong>{{ task.description }}</p>{% endif %}
+                        <p><strong>Исполнитель:</strong> {{ task.assignee.username }}</p>
+                        <p><strong>Приоритет:</strong> {{ task.get_priority_display }}</p>
+
+                        <!-- БЛОК СТАТУСА И ОТКЛОНЕНИЯ -->
+                        {% if task.is_rejected %}
+                            <div class="rejected-box">
+                                <p><strong>Статус:</strong> <span style="color: #ff4d4d; font-weight: bold;">🚫 Отклонена</span></p>
+                                <button type="button" class="btn-reason" onclick="toggleReason({{ task.id }})">Посмотреть причину</button>
+                                <div id="reason-{{ task.id }}" class="reason-text" style="display: none;">
+                                    <strong>Причина:</strong> {{ task.reject_reason }}
+                                </div>
+                            </div>
+                        {% else %}
+                            <p><strong>Статус:</strong>
+                                <span class="status status-{{ task.status }}">
+                                    {{ task.get_status_display }}
+                                </span>
+                            </p>
+                        {% endif %}
+
+                        {% if task.deadline %}
+                            <p><strong>Дедлайн:</strong> {{ task.deadline }}</p>
+                        {% endif %}
+
+                        <form method="post" action="{% url 'demoapp:task_delete' task.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="del-btn">Удалить</button>
+                        </form>
+                    </div>
+                {% empty %}
+                    <p class="empty-msg">Задач пока нет</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Скрипт для раскрытия причины -->
+    <script>
+        function toggleReason(taskId) {
+            const reasonDiv = document.getElementById(`reason-${taskId}`);
+            if (reasonDiv.style.display === 'none') {
+                reasonDiv.style.display = 'block';
+            } else {
+                reasonDiv.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

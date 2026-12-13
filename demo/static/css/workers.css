@@ -1,0 +1,309 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+#Main {
+    background-color: #0E162C;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center; /* Центрируем всё по горизонтали */
+    align-items: center;     /* Центрируем всё по вертикали */
+    gap: 40px;               /* Отступ между левой и правой панелями */
+    box-sizing: border-box;
+    padding: 20px;
+}
+
+/* ================= ЛЕВАЯ КОЛОНКА ================= */
+#LeftColumn {
+    width: 300px;
+    height: 60vh; /* Фиксированная высота для всей колонки */
+    display: flex;
+    flex-direction: column; /* Заголовок сверху, список снизу */
+    gap: 15px; /* Расстояние между заголовком и списком */
+}
+
+/* Верхний блок (Заголовок) */
+#LeftPanelTop {
+    background-color: #01001C;
+    border-radius: 12px;
+    border: 2px solid #00C0FE;
+    padding: 15px;
+    flex-shrink: 0; /* Запрещаем блоку сжиматься */
+}
+
+#NameList {
+    color: #00C0FE;
+    font-size: 1.5em;
+    margin: 0;
+    text-align: center;
+}
+
+/* Нижний блок (Список) */
+#LeftPanel {
+    flex-grow: 1; /* Занимает всё оставшееся место */
+    background-color: #01001C;
+    border-radius: 12px;
+    border: 2px solid #00C0FE;
+    overflow-y: auto; /* Включаем скролл ТОЛЬКО здесь */
+}
+
+/* Красивый скроллбар для списка */
+#LeftPanel::-webkit-scrollbar {
+    width: 8px;
+}
+#LeftPanel::-webkit-scrollbar-track {
+    background: #01001C;
+    border-radius: 12px;
+}
+#LeftPanel::-webkit-scrollbar-thumb {
+    background: #00C0FE;
+    border-radius: 4px;
+}
+
+#workers-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#workers-list li {
+    color: #00C0FE;
+    font-size: 1.2em;
+    padding: 15px;
+    cursor: pointer;
+    border-bottom: 1px solid #1a2a4a;
+    transition: background 0.3s;
+    text-align: center;
+}
+
+#workers-list li:hover {
+    background-color: #1a2a4a;
+}
+
+/* ================= ПРАВАЯ ПАНЕЛЬ ================= */
+#RightPanel {
+    width: 50%;
+    height: 60vh; /* Высота такая же, как у левой колонки */
+    background-color: #01001C;
+    border-radius: 12px;
+    border: 2px solid #00C0FE;
+    position: relative;
+    box-sizing: border-box;
+    padding: 30px;
+    overflow-y: auto;
+}
+
+#RightPanel::-webkit-scrollbar {
+    width: 8px;
+}
+#RightPanel::-webkit-scrollbar-track {
+    background: #01001C;
+    border-radius: 12px;
+}
+#RightPanel::-webkit-scrollbar-thumb {
+    background: #00C0FE;
+    border-radius: 4px;
+}
+#RightPanel::-webkit-scrollbar-thumb:hover {
+    background: #4dd8ff;
+}
+
+
+
+#empty-state {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.2em;
+    color: #4a5b7a;
+    text-align: center;
+    width: 100%;
+}
+
+
+.worker-card {
+    width: 100%;
+    color: #00C0FE;
+}
+
+
+
+
+.worker-card h3 {
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #1a2a4a;
+    padding-bottom: 10px;
+}
+
+.info-row {
+    font-size: 1.2em;
+    margin-bottom: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.role-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+    margin-top: 5px;
+}
+
+.role-text {
+    font-size: 1.1em;
+    color: #ffffff;
+    font-weight: bold;
+    padding: 5px 0;
+}
+
+.role-edit-block {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ================= КНОПКИ И СЕЛЕКТ ================= */
+.worker-card button {
+    background-color: #01001C;
+    color: #00C0FE;
+    border: 1px solid #00C0FE;
+    border-radius: 5px;
+    padding: 6px 15px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 0.95em;
+}
+
+.worker-card button:hover {
+    background-color: #00C0FE;
+    color: #01001C;
+}
+
+.edit-btn {
+    margin-top: 5px;
+}
+
+.save-btn-small, .cancel-btn-small {
+    padding: 5px 12px !important;
+}
+
+.cancel-btn-small {
+    border-color: #ff4d4d !important;
+    color: #ff4d4d !important;
+}
+
+.cancel-btn-small:hover {
+    background-color: #ff4d4d !important;
+    color: #01001C !important;
+}
+
+.worker-card select {
+    background-color: #0E162C;
+    color: #00C0FE;
+    border: 1px solid #00C0FE;
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-size: 0.95em;
+    cursor: pointer;
+    outline: none;
+    transition: 0.3s;
+}
+
+.worker-card select:hover {
+    background-color: #1a2a4a;
+}
+
+/* ================= СТИЛИ ДЛЯ ЗАДАЧ ================= */
+.tasks-container {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.tasks-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* Расстояние между задачами */
+}
+
+.task-item {
+    background-color: #0E162C; /* Темный фон задачи */
+    border: 1px solid #1a2a4a;
+    border-radius: 8px;
+    padding: 12px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.task-title {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #ffffff; /* Белый цвет названия */
+}
+
+.task-details {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9em;
+    align-items: center;
+}
+
+/* Цвета для приоритетов */
+.task-priority {
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.priority-high {
+    color: #ff4d4d;
+    background-color: rgba(255, 77, 77, 0.1);
+}
+
+.priority-medium {
+    color: #fca311;
+    background-color: rgba(252, 163, 17, 0.1);
+}
+
+.priority-low {
+    color: #20c997;
+    background-color: rgba(32, 201, 151, 0.1);
+}
+
+.task-deadline {
+    color: #4a5b7a; /* Серый для дедлайна */
+}
+
+/* ================= КНОПКА НАЗАД ================= */
+#Exit {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    font-size: 1.5em;
+    color: #00C0FE;
+    text-decoration: none;
+    background-color: #01001C;
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1px solid #00C0FE;
+    transition: 0.3s;
+}
+
+#Exit:hover {
+    background-color: #00C0FE;
+    color: #01001C;
+}

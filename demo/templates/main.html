@@ -1,0 +1,35 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Welcome</title>
+    <link rel="stylesheet" href="../static/css/styles.css">
+    <script src="{% static 'js/WelcomeScript.js' %}" defer></script>
+</head>
+<body>
+    <header>
+        <h1 id="welcome">Добро пожаловать в систему управления персоналом</h1>
+    </header>
+    <main>
+        <button id="continueBtn" type="button">Продолжить</button>
+    </main>
+    <footer>
+        <a id="bot" href="https://t.me/helpy_admin_assistant_bot">🦊Телеграм бот🦊</a>
+    </footer>
+    <script>
+        window.userData = {
+            isAuthenticated: {% if user.is_authenticated %}true{% else %}false{% endif %},
+            username: "{{ user.username|escapejs }}",
+            groups: [
+                {% for group in user.groups.all %}
+                    "{{ group.name|escapejs }}"{% if not forloop.last %},{% endif %}
+                {% endfor %}
+            ]
+        };
+    </script>
+</body>
+</html>

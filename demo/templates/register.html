@@ -1,0 +1,21 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Register</title>
+    <link rel="stylesheet" href="{% static 'css/register.css' %}">
+</head>
+<body>
+    <div id="Main">
+        <div id="Window">
+            <h2 id="Reg">Регистрация</h2>
+            <input type="text" id="Login" placeholder="Логин">
+            <input type="password" id="Password" placeholder="Пароль">
+            <button id="ActBtn">Зарегистрироваться</button>
+            <a id="Back" href="{% url 'login' %}">Назад</a>
+        </div>
+    </div>
+    <script src="{% static 'js/RegisterScript.js' %}" defer></script>
+</body>
+</html>

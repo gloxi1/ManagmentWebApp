@@ -1,0 +1,390 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+main {
+    background-color: #01001C;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: row;
+}
+
+#ListTasks {
+    background-color: #01001C;
+    width: 50%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-right: 2px solid #00C0FE;
+}
+
+#ListWindow {
+    background-color: #0E162C;
+    width: 100%;
+    height: 12vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 2px solid #00C0FE;
+    box-sizing: border-box;
+}
+
+#TlText {
+    color: #00C0FE;
+    font-size: 1.8em;
+    margin-top: 2vh;
+}
+
+#TasksScroll {
+    width: 90%;
+    flex: 1;
+    overflow-y: auto;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 0;
+    box-sizing: border-box;
+}
+
+#TasksScroll::-webkit-scrollbar {
+    width: 8px;
+}
+#TasksScroll::-webkit-scrollbar-track {
+    background: #01001C;
+    border-radius: 12px;
+}
+#TasksScroll::-webkit-scrollbar-thumb {
+    background: #00C0FE;
+    border-radius: 4px;
+}
+#TasksScroll::-webkit-scrollbar-thumb:hover {
+    background: #4dd8ff;
+}
+
+/* ===== Правая панель: текущая задача ===== */
+#MainTask {
+    background-color: #01001C;
+    width: 50%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+
+}
+
+#MainWindow {
+    background-color: #0E162C;
+    width: 100%;
+    height: 12vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 2px solid #00C0FE;
+    box-sizing: border-box;
+}
+
+#MnText {
+    color: #00C0FE;
+    font-size: 1.8em;
+    margin: 0;
+}
+
+#CurrentTaskBox {
+    width: 90%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    gap: 12px;
+    max-height: 40vh;
+    overflow-y: auto;
+    padding-right: 5px;
+
+
+}
+
+
+#CurrentTaskBox::-webkit-scrollbar {
+    width: 8px;
+}
+#CurrentTaskBox::-webkit-scrollbar-track {
+    background: #01001C;
+    border-radius: 12px;
+}
+#CurrentTaskBox::-webkit-scrollbar-thumb {
+    background: #00C0FE;
+    border-radius: 4px;
+}
+#CurrentTaskBox::-webkit-scrollbar-thumb:hover {
+    background: #4dd8ff;
+}
+
+#DoneBox {
+    width: 90%;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+
+    max-height: 25vh;
+    overflow-y: auto;
+}
+
+#DoneBox::-webkit-scrollbar {
+    width: 8px;
+}
+#DoneBox::-webkit-scrollbar-track {
+    background: #01001C;
+    border-radius: 12px;
+}
+#DoneBox::-webkit-scrollbar-thumb {
+    background: #00C0FE;
+    border-radius: 4px;
+}
+#DoneBox::-webkit-scrollbar-thumb:hover {
+    background: #4dd8ff;
+}
+
+.done-title {
+    color: #4CAF50;
+    font-size: 1.2em;
+    margin: 0 0 6px 0;
+}
+
+.task-card {
+    background-color: #0E162C;
+    width: 100%;
+    max-width: 500px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #00C0FE;
+    color: #cfe8ff;
+    font-size: 0.95em;
+    box-sizing: border-box;
+    text-align: left;
+    flex-shrink: 0;
+}
+
+.task-card h3, .task-card h4 {
+    color: #00C0FE;
+    font-size: 1.1em;
+    margin: 0 0 6px 0;
+    word-wrap: break-word;
+}
+
+.task-card p {
+    color: #cfe8ff;
+    font-size: 0.9em;
+    margin: 3px 0;
+    line-height: 1.3;
+    word-wrap: break-word;
+}
+
+.task-card p strong {
+    color: #00C0FE;
+}
+
+.task-card.current {
+    border: 2px solid #00C0FE;
+    box-shadow: 0 0 12px rgba(0, 192, 254, 0.4);
+}
+
+.task-card.done {
+    opacity: 0.7;
+    border-color: #4CAF50;
+}
+.task-card.done h4 {
+    color: #4CAF50;
+    margin: 0;
+}
+
+.btn-take, .btn-done {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.9em;
+    transition: 0.2s;
+}
+
+.btn-take {
+    background-color: #00C0FE;
+    color: #01001C;
+}
+.btn-take:hover {
+    background-color: #4dd8ff;
+}
+
+.btn-done {
+    background-color: #4CAF50;
+    color: #fff;
+}
+.btn-done:hover {
+    background-color: #45a049;
+}
+
+.status {
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 0.85em;
+}
+.status-in_progress { background-color: #00C0FE; color: #000; }
+
+.empty-msg {
+    color: #00C0FE;
+    font-size: 1em;
+    text-align: center;
+    margin-top: 20px;
+}
+
+#ExitHome {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    font-size: 1.5em;
+    color: #00C0FE;
+    text-decoration: none;
+    background-color: #01001C;
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1px solid #00C0FE;
+    transition: 0.3s;
+}
+
+#ExitHome:hover {
+    background-color: #00C0FE;
+    color: #01001C;
+}
+
+/* ================= КНОПКИ ДЕЙСТВИЙ ================= */
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    width: 100%;
+}
+
+/* Кнопка "Отклонить" */
+.btn-reject {
+    background-color: transparent;
+    color: #ff4d4d;
+    border: 1px solid #ff4d4d;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.9em;
+    transition: 0.2s;
+}
+
+.btn-reject:hover {
+    background-color: #ff4d4d;
+    color: #01001C;
+}
+
+/* Плашка, если задача уже отклонена (видит воркер) */
+.rejected-badge {
+    background-color: rgba(255, 77, 77, 0.1);
+    border: 1px dashed #ff4d4d;
+    color: #ff4d4d;
+    padding: 8px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-size: 0.9em;
+    text-align: center;
+}
+
+/* ================= МОДАЛЬНОЕ ОКНО ================= */
+.modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.8); /* Затемнение фона */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background-color: #0E162C;
+    border: 2px solid #00C0FE;
+    border-radius: 12px;
+    padding: 25px;
+    width: 400px;
+    color: #00C0FE;
+    box-shadow: 0 0 20px rgba(0, 192, 254, 0.3);
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.modal-content textarea {
+    width: 100%;
+    height: 120px;
+    background-color: #01001C;
+    border: 1px solid #00C0FE;
+    border-radius: 8px;
+    color: #00C0FE;
+    padding: 12px;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+    resize: none;
+    font-family: inherit;
+    outline: none;
+}
+
+.modal-content textarea:focus {
+    border-color: #4dd8ff;
+    box-shadow: 0 0 8px #00C0FE;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.modal-actions button {
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: none;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+/* Кнопка "Отмена" */
+.modal-actions button:first-child {
+    background-color: #4a5b7a;
+    color: white;
+}
+
+.modal-actions button:first-child:hover {
+    background-color: #5c7097;
+}
+
+/* Кнопка "Отправить отказ" */
+.btn-reject-submit {
+    background-color: #ff4d4d;
+    color: white;
+}
+
+.btn-reject-submit:hover {
+    background-color: #c0392b;
+}

@@ -1,0 +1,8 @@
+services:
+  backend:
+    image: management
+    build:
+      context: /demo
+    ports:
+      - "8080:8000"
+

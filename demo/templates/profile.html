@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Профиль</title>
+    <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+</head>
+<body>
+    <div id="Main">
+        <div id="Window">
+            <h1 id="WelcomeAdmin">Профиль</h1>
+            <h2 id="NoteF">Логин: {{ username }}</h2>
+            {% if is_manager %}
+                <h2 id="NoteS">Роль: Менеджер</h2>
+                <a id="Task" href="{% url 'adm' %}"><u>В панель менеджера</u></a>
+            {% elif is_worker %}
+                <h2 id="NoteS">Роль: Работник</h2>
+                <a id="Task" href="{% url 'home' %}"><u>К моим задачам</u></a>
+            {% else %}
+                <h2 id="NoteS">Роль: не назначена</h2>
+                <p style="color:#00C0FE;">Обратитесь к администратору, чтобы вам выдали роль (Managers / Workers)</p>
+            {% endif %}
+            <a id="Stat" href="{% url 'logout' %}">Выйти из аккаунта</a>
+        </div>
+    </div>
+</body>
+</html>

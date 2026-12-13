@@ -1,0 +1,86 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Статистика</title>
+    <link rel="stylesheet" href="{% static 'css/statistics.css' %}">
+</head>
+<body>
+    <div id="Main">
+        <h1 id="PageTitle">Панель статистики</h1>
+        <div id="GridContainer">
+            <div class="card">
+                <h2>Статусы задач</h2>
+                <div class="circle-wrapper">
+                    <div class="circle-chart" style="background: conic-gradient(
+                        #4CAF50 0% {{ percent_done }}%,
+                        #00C0FE {{ percent_done }}% {{ percent_done|add:percent_in_progress }}%,
+                        #FFC107 {{ percent_done|add:percent_in_progress }}% 100%
+                    );">
+                        <div class="circle-inner">
+                            <span>{{ total_tasks }}</span>
+                            <small>Всего</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="legend">
+                    <div><span class="dot" style="background: #FFC107;"></span> В ожидании: {{ pending_count }}</div>
+                    <div><span class="dot" style="background: #00C0FE;"></span> В работе: {{ in_progress_count }}</div>
+                    <div><span class="dot" style="background: #4CAF50;"></span> Выполнено: {{ done_count }}</div>
+                </div>
+            </div>
+
+            <!-- 2. Приоритеты -->
+            <div class="card">
+                <h2>По приоритетам</h2>
+                <div class="bar-chart">
+                    <div class="bar-row">
+                        <span>Высокий</span>
+                        <div class="bar-bg"><div class="bar-fill high" style="width: {% if total_tasks > 0 %}{% widthratio priority_high total_tasks 100 %}{% else %}0{% endif %}%"></div></div>
+                        <span>{{ priority_high }}</span>
+                    </div>
+                    <div class="bar-row">
+                        <span>Средний</span>
+                        <div class="bar-bg"><div class="bar-fill medium" style="width: {% if total_tasks > 0 %}{% widthratio priority_medium total_tasks 100 %}{% else %}0{% endif %}%"></div></div>
+                        <span>{{ priority_medium }}</span>
+                    </div>
+                    <div class="bar-row">
+                        <span>Низкий</span>
+                        <div class="bar-bg"><div class="bar-fill low" style="width: {% if total_tasks > 0 %}{% widthratio priority_low total_tasks 100 %}{% else %}0{% endif %}%"></div></div>
+                        <span>{{ priority_low }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Просроченные задачи -->
+            <div class="card">
+                <h2>Внимание!</h2>
+                <div class="alert-box">
+                    <div class="alert-number">{{ overdue_tasks }}</div>
+                    <p>Просроченных задач</p>
+                    <small>Требуют немедленного вмешательства</small>
+                </div>
+            </div>
+
+            <!-- 4. Топ исполнителей -->
+            <div class="card">
+                <h2>Топ исполнителей</h2>
+                <ul class="top-list">
+                    {% for worker in top_workers %}
+                        <li>
+                            <span class="place">{{ forloop.counter }}</span>
+                            <span class="worker-name">{{ worker.username }}</span>
+                            <span class="worker-score">{{ worker.done_tasks }} задач</span>
+                        </li>
+                    {% empty %}
+                        <p class="empty-msg">Пока нет выполненных задач</p>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+
+        <a id="Exit" href="{% url 'adm' %}">Назад</a>
+    </div>
+</body>
+</html>

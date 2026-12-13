@@ -1,0 +1,117 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Мои задачи</title>
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+</head>
+<body>
+    <main>
+        <div id="ListTasks">
+            <div id="ListWindow">
+                <h1 id="TlText">📋Доступные задачи</h1>
+            </div>
+
+            <div id="TasksScroll">
+                {% for task in pending_tasks %}
+                    <div class="task-card">
+                        <h3>{{ task.title }}</h3>
+
+                        <!-- Если задача отклонена этим воркером, показываем причину -->
+                        {% if task.is_rejected %}
+                            <div class="rejected-badge">
+                                🚫 Отклонена вами. Причина: {{ task.reject_reason }}
+                            </div>
+                        {% endif %}
+
+                        {% if task.description %}<p>{{ task.description }}</p>{% endif %}
+                        <p><strong>От:</strong> {{ task.created_by.username }}</p>
+                        <p><strong>Приоритет:</strong> {{ task.get_priority_display }}</p>
+                        {% if task.deadline %}<p><strong>Дедлайн:</strong> {{ task.deadline }}</p>{% endif %}
+
+                        <div class="action-buttons">
+                            <!-- Если не отклонена, можно взять в работу -->
+                            {% if not task.is_rejected %}
+                                <a class="btn-take" href="{% url 'demoapp:task_take' task.id %}">Взять в работу</a>
+                                <button class="btn-reject" onclick="openRejectModal('{{ task.id }}')">Отклонить</button>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% empty %}
+                    <p class="empty-msg">Нет доступных задач</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div id="MainTask">
+            <div id="MainWindow">
+                <h1 id="MnText">📝Текущие задачи</h1>
+            </div>
+
+            <div id="CurrentTaskBox">
+                {% if current_tasks %}
+                    {% for task in current_tasks %}
+                    <div class="task-card current">
+                        <h3>{{ task.title }}</h3>
+                        {% if task.description %}<p>{{ task.description }}</p>{% endif %}
+                        <p><strong>От:</strong> {{ task.created_by.username }}</p>
+                        <p><strong>Приоритет:</strong> {{ task.get_priority_display }}</p>
+                        {% if task.deadline %}<p><strong>Дедлайн:</strong> {{ task.deadline }}</p>{% endif %}
+                        <p><strong>Статус:</strong>
+                            <span class="status status-in_progress">В работе</span>
+                        </p>
+                        <a class="btn-done" href="{% url 'demoapp:task_done' task.id %}">Завершить</a>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="empty-msg">Нет активных задач. Возьмите задачу слева</p>
+                {% endif %}
+            </div>
+
+            {% if done_tasks %}
+                <div id="DoneBox">
+                    <h2 class="done-title">✅Выполнено</h2>
+                    {% for task in done_tasks %}
+                        <div class="task-card done">
+                            <h4>{{ task.title }}</h4>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <a id="ExitHome" href="{% url 'profile' %}">Профиль</a>
+        </div>
+    </main>
+
+    <!-- МОДАЛЬНОЕ ОКНО ДЛЯ ОТКЛОНЕНИЯ -->
+    <div id="rejectModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h2>Отклонение задачи</h2>
+            <form id="rejectForm" method="post" action="">
+                {% csrf_token %}
+                <textarea name="reason" id="rejectReason" placeholder="Укажите, почему вы не можете взять эту задачу..." required></textarea>
+                <div class="modal-actions">
+                    <button type="button" onclick="closeRejectModal()">Отмена</button>
+                    <button type="submit" class="btn-reject-submit">Отправить отказ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function openRejectModal(taskId) {
+            const modal = document.getElementById('rejectModal');
+            const form = document.getElementById('rejectForm');
+            // Динамически подставляем URL для формы
+            form.action = `/demoapp/task/${taskId}/reject/`;
+            modal.style.display = 'flex';
+        }
+
+        function closeRejectModal() {
+            document.getElementById('rejectModal').style.display = 'none';
+            document.getElementById('rejectReason').value = '';
+        }
+    </script>
+</body>
+</html>

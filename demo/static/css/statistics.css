@@ -1,0 +1,230 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #01001C;
+    color: #00C0FE;
+}
+
+#Main {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+#PageTitle {
+    font-size: 2em;
+    margin-bottom: 10vh;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(0, 192, 254, 0.5);
+}
+
+#GridContainer {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 колонки */
+    gap: 30px;
+    width: 100%;
+    height: 50vh;
+}
+
+.card {
+    background-color: #0E162C;
+    border: 2px solid #00C0FE;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 0 15px rgba(0, 192, 254, 0.2);
+    display: flex;
+    flex-direction: column;
+}
+
+.card h2 {
+    margin-top: 0;
+    text-align: center;
+    border-bottom: 1px solid #1a2a4a;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+/* Круговая диаграмма */
+.circle-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.circle-chart {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.circle-inner {
+    width: 110px;
+    height: 110px;
+    background-color: #0E162C;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.circle-inner span {
+    font-size: 2em;
+    font-weight: bold;
+}
+
+.circle-inner small {
+    color: #4a5b7a;
+}
+
+.legend div {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 1.1em;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+/* Полоски приоритетов */
+.bar-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.bar-row {
+    display: flex;
+    padding-bottom: 10px;
+    gap: 15px;
+}
+
+.bar-row span:first-child {
+    width: 80px;
+    font-size: 1em;
+}
+
+.bar-row span:last-child {
+    width: 30px;
+    text-align: right;
+    font-weight: bold;
+}
+
+.bar-bg {
+    flex-grow: 1;
+    background-color: #1a2a4a;
+    height: 20px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 1s ease-in-out;
+}
+
+.bar-fill.high { background-color: #ff4d4d; }
+.bar-fill.medium { background-color: #fca311; }
+.bar-fill.low { background-color: #20c997; }
+
+/* Блок просроченных задач */
+.alert-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-grow: 1;
+    margin-top: 5vh;
+}
+
+.alert-number {
+    font-size: 4em;
+    font-weight: bold;
+    color: #ff4d4d;
+    text-shadow: 0 0 15px rgba(255, 77, 77, 0.5);
+}
+
+.alert-box p {
+    font-size: 1.3em;
+
+}
+
+.alert-box small {
+    color: #4a5b7a;
+}
+
+/* Топ исполнителей */
+.top-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.top-list li {
+    display: flex;
+    align-items: center;
+    background-color: #1a2a4a;
+    padding: 10px 15px;
+    border-radius: 8px;
+}
+
+.place {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #4dd8ff;
+    width: 30px;
+}
+
+.worker-name {
+    flex-grow: 1;
+    font-size: 1.1em;
+    color: #fff;
+}
+
+.worker-score {
+    font-weight: bold;
+    color: #20c997;
+}
+
+.empty-msg {
+    text-align: center;
+    color: #4a5b7a;
+    margin-top: 20px;
+}
+
+#Exit {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    font-size: 1.5em;
+    color: #00C0FE;
+    text-decoration: none;
+    background-color: #01001C;
+    padding: 8px 15px;
+    border-radius: 8px;
+    border: 1px solid #00C0FE;
+    transition: 0.3s;
+}
+
+#Exit:hover {
+    background-color: #00C0FE;
+    color: #01001C;
+}

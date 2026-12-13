@@ -1,0 +1,173 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Управление сотрудниками</title>
+    <link rel="stylesheet" href="{% static 'css/workers.css' %}">
+</head>
+<body>
+    <!-- СКРЫТЫЙ ТОКЕН ДЛЯ БЕЗОПАСНОСТИ DJANGO -->
+    <div style="display: none;">{% csrf_token %}</div>
+
+    <div id="Main">
+        <!-- ЛЕВАЯ КОЛОНКА (Общий контейнер) -->
+        <div id="LeftColumn">
+
+            <!-- Заголовок (не скроллится) -->
+            <div id="LeftPanelTop">
+                <h2 id="NameList"> Работники </h2>
+            </div>
+
+            <!-- Список (скроллится) -->
+            <div id="LeftPanel">
+                <ul id="workers-list">
+                    {% for worker in workers %}
+                        <li onclick="showCard('card-{{ worker.id }}')">
+                            {{ worker.username }}
+                        </li>
+                    {% empty %}
+                        <li>Пользователей нет.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+
+        <!-- ПРАВАЯ ПАНЕЛЬ: КАРТОЧКИ -->
+        <div id="RightPanel">
+            <div id="empty-state">Выберите работника из списка слева</div>
+
+            {% for worker in workers %}
+                <div class="worker-card" id="card-{{ worker.id }}" style="display: none;">
+                    <h3>Профиль: {{ worker.username }}</h3>
+
+                    <div class="info-row">
+                        <strong>Роль:</strong>
+
+                        <div class="role-container">
+                            <!-- 1. ТЕКСТ РОЛИ -->
+                            <div id="role-display-{{ worker.id }}" class="role-text">
+                                {% if 'Managers' in worker.groups.all|stringformat:"s" %}
+                                    Менеджер
+                                {% elif 'Workers' in worker.groups.all|stringformat:"s" %}
+                                    Исполнитель
+                                {% else %}
+                                    <span style="color: #888; font-style: italic;">Нет роли</span>
+                                {% endif %}
+                            </div>
+
+                            <!-- 2. БЛОК РЕДАКТИРОВАНИЯ (скрыт) -->
+                            <div id="role-edit-{{ worker.id }}" class="role-edit-block" style="display: none;">
+                                <select id="role-select-{{ worker.id }}">
+                                    <option value="Workers" {% if 'Workers' in worker.groups.all|stringformat:"s" or worker.groups.all|length == 0 %}selected{% endif %}>Исполнитель</option>
+                                    <option value="Managers" {% if 'Managers' in worker.groups.all|stringformat:"s" %}selected{% endif %}>Менеджер</option>
+                                </select>
+                                <button class="save-btn-small" onclick="saveRole('{{ worker.id }}')">Сохранить</button>
+                                <button class="cancel-btn-small" onclick="cancelEdit('{{ worker.id }}')">Отмена</button>
+                            </div>
+
+                            <!-- 3. КНОПКА ИЗМЕНИТЬ -->
+                            <button id="edit-btn-{{ worker.id }}" class="edit-btn" onclick="startEdit('{{ worker.id }}')">
+                                {% if 'Managers' in worker.groups.all|stringformat:"s" or 'Workers' in worker.groups.all|stringformat:"s" %}
+                                    Изменить
+                                {% else %}
+                                    Назначить
+                                {% endif %}
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ТЕКУЩИЕ ЗАДАЧИ -->
+                    <div class="info-row">
+                        <strong>Текущие задачи:</strong>
+
+                        <div class="tasks-container">
+                            {% if worker.current_tasks %}
+                                <ul class="tasks-list">
+                                    {% for task in worker.current_tasks %}
+                                        <li class="task-item">
+                                            <div class="task-title">{{ task.title }}</div>
+
+                                            <div class="task-details">
+                                                <!-- Приоритет с цветом -->
+                                                <span class="task-priority priority-{{ task.priority }}">
+                                                    <b>Приоритет:</b> {{ task.get_priority_display }}
+                                                </span>
+
+                                                <!-- Дедлайн, если он указан -->
+                                                {% if task.deadline %}
+                                                    <span class="task-deadline">
+                                                        <b>Дедлайн:</b> {{ task.deadline|date:"d.m.Y" }}
+                                                    </span>
+                                                {% endif %}
+                                            </div>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            {% else %}
+                                <span style="color: #888; font-style: italic;">Нет задач в работе</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <a id="Exit" href="{% url 'adm' %}">Назад</a>
+    </div>
+
+    <script>
+        function showCard(cardId) {
+            document.querySelectorAll('.worker-card').forEach(c => c.style.display = 'none');
+            document.getElementById('empty-state').style.display = 'none';
+            document.getElementById(cardId).style.display = 'block';
+        }
+
+        function startEdit(userId) {
+            document.getElementById(`role-display-${userId}`).style.display = 'none';
+            document.getElementById(`edit-btn-${userId}`).style.display = 'none';
+            document.getElementById(`role-edit-${userId}`).style.display = 'flex';
+        }
+
+        function cancelEdit(userId) {
+            document.getElementById(`role-display-${userId}`).style.display = 'block';
+            document.getElementById(`edit-btn-${userId}`).style.display = 'inline-block';
+            document.getElementById(`role-edit-${userId}`).style.display = 'none';
+        }
+
+        function saveRole(userId) {
+            const selectElement = document.getElementById(`role-select-${userId}`);
+            const newRole = selectElement.value;
+            const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+
+            fetch('/adm/change-role/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': csrfToken
+                },
+                body: JSON.stringify({
+                    user_id: userId,
+                    role: newRole
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    const displaySpan = document.getElementById(`role-display-${userId}`);
+                    displaySpan.innerHTML = (newRole === 'Managers') ? 'Менеджер' : 'Исполнитель';
+                    const btn = document.getElementById(`edit-btn-${userId}`);
+                    btn.innerText = "Изменить";
+                    cancelEdit(userId);
+                } else {
+                    alert('Ошибка: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Ошибка:', error);
+                alert('Произошла ошибка при сохранении.');
+            });
+        }
+    </script>
+</body>
+</html>
